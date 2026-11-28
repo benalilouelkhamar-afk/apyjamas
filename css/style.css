@@ -65,7 +65,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .btn svg{width:18px;height:18px}
 
 /* ---------- héros : la vitrine ---------- */
-.heros{background:radial-gradient(120% 90% at 70% 40%,#3b2417 0%,var(--espresso) 70%);color:var(--ivoire);position:relative;overflow:hidden}
+.heros{background:radial-gradient(120% 90% at 70% 40%,var(--heros-a,#3b2417) 0%,var(--heros-b,var(--espresso)) 70%);color:var(--heros-txt,var(--ivoire));position:relative;overflow:hidden}
 .heros .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:4rem;align-items:center;min-height:min(calc(100vh - 112px),820px);padding:4rem 0}
 .surtitre{font-size:.75rem;letter-spacing:.32em;text-transform:uppercase;color:var(--or)}
 .heros h1{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,6.2vw,5.8rem);line-height:.95;margin:1.2rem 0 1.4rem}
