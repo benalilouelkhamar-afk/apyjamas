@@ -1,0 +1,113 @@
+/* N&A — habillage WooCommerce (styles WooCommerce par défaut désactivés) */
+
+ul.grille{list-style:none;margin:0;padding:0}
+ul.grille li.carte{width:auto;float:none;margin:0}
+.carte__img img.attachment-woocommerce_thumbnail{width:100%;height:100%;object-fit:cover}
+.carte__ajout{display:block;text-align:center}
+.carte__ajout.added{background:var(--bordeaux)}
+.carte .added_to_cart{display:none}
+.prix del{color:var(--gris);font-size:.88rem;margin-left:.4rem;order:2}
+.prix ins{text-decoration:none;color:var(--bordeaux)}
+.prix .woocommerce-Price-currencySymbol{font-size:.85em}
+.screen-reader-text{position:absolute!important;clip:rect(1px,1px,1px,1px);width:1px;height:1px;overflow:hidden}
+
+/* filtres boutique */
+.filtres__cats a{padding:.55rem 1.1rem;border:1px solid var(--ligne);font-size:.8rem;letter-spacing:.08em;transition:.25s}
+.filtres__cats a.actif,.filtres__cats a:hover{background:var(--encre);border-color:var(--encre);color:var(--ivoire)}
+.na-tri{display:flex;gap:1.2rem;align-items:center}
+.woocommerce-result-count{color:var(--gris);font-size:.85rem}
+.woocommerce-ordering select{font:inherit;padding:.55rem .8rem;border:1px solid var(--ligne);background:transparent}
+.woocommerce-pagination ul{list-style:none;display:flex;gap:.4rem;justify-content:center;margin-top:3rem}
+.woocommerce-pagination a,.woocommerce-pagination span{display:block;padding:.5rem .9rem;border:1px solid var(--ligne)}
+.woocommerce-pagination .current{background:var(--encre);color:var(--ivoire)}
+
+/* notices */
+.woocommerce-notices-wrapper:empty{display:none}
+.woocommerce-message,.woocommerce-info,.woocommerce-error{list-style:none;background:#fff;border-left:3px solid var(--or);padding:1rem 1.2rem;margin:1.5rem 0;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.woocommerce-error{border-color:var(--bordeaux)}
+.woocommerce-message .button,.woocommerce-info .button{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--or)}
+
+/* fiche produit */
+.na-fiche{padding:2.5rem 0 4rem}
+.na-fiche .fil{color:var(--gris);margin-bottom:1.5rem}
+.na-fiche div.product{display:grid;grid-template-columns:1.1fr 1fr;gap:4.5rem;position:relative}
+.na-fiche div.product > .onsale{position:absolute;top:1rem;left:1rem;z-index:3;background:var(--bordeaux);color:#fff;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;padding:.35rem .6rem}
+.woocommerce-product-gallery{position:relative;opacity:1!important}
+.woocommerce-product-gallery__wrapper{margin:0}
+.woocommerce-product-gallery__image img{width:100%;height:auto}
+.woocommerce-product-gallery .flex-control-thumbs{list-style:none;display:flex;gap:.6rem;margin-top:.8rem}
+.woocommerce-product-gallery .flex-control-thumbs li{width:80px;cursor:pointer;opacity:.55}
+.woocommerce-product-gallery .flex-control-thumbs img.flex-active,.woocommerce-product-gallery .flex-control-thumbs li:hover{opacity:1}
+.woocommerce-product-gallery__trigger{position:absolute;top:1rem;right:1rem;z-index:3;background:var(--ivoire);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:0}
+.woocommerce-product-gallery__trigger::before{content:"⤢";font-size:1rem}
+.summary .product_title{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,3.6vw,3.1rem);line-height:1.05;margin:.4rem 0 1rem}
+.summary > .price{font-size:1.5rem;display:flex;gap:.6rem;align-items:baseline}
+.summary > .price del{color:var(--gris);font-size:1rem;order:2}
+.summary > .price ins{text-decoration:none;color:var(--bordeaux)}
+.summary .devis{font-style:italic;color:var(--bois)}
+.woocommerce-product-details__short-description{margin:1.4rem 0;color:#4a3d35;max-width:520px}
+form.cart{margin:1.8rem 0 .8rem;display:flex;flex-wrap:wrap;gap:.8rem;align-items:stretch;max-width:460px}
+form.cart.variations_form{display:block}
+table.variations{width:100%;border-collapse:collapse;margin-bottom:1rem}
+table.variations th,table.variations td{display:block;text-align:left;padding:0}
+table.variations th label{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+table.variations td{margin:.5rem 0 1.2rem}
+table.variations select{width:100%;font:inherit;padding:.75rem .8rem;border:1px solid var(--ligne);background:#fff}
+.reset_variations{font-size:.78rem;color:var(--gris);text-decoration:underline;margin-left:.6rem}
+.woocommerce-variation-price{margin-bottom:1rem;font-size:1.2rem}
+.woocommerce-variation-add-to-cart{display:flex;gap:.8rem}
+.quantity .qty{width:70px;height:100%;min-height:50px;text-align:center;font:inherit;border:1px solid var(--ligne);background:transparent}
+.single_add_to_cart_button,.checkout-button,#place_order,.woocommerce .button.alt,.wc-block-components-button{flex:1;background:var(--espresso);color:var(--ivoire);padding:1rem 1.6rem;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--espresso);transition:.3s;cursor:pointer;text-align:center;display:inline-block}
+.single_add_to_cart_button:hover,.checkout-button:hover,#place_order:hover{background:var(--bordeaux);border-color:var(--bordeaux)}
+.single_add_to_cart_button.disabled{opacity:.5}
+.na-wa-produit{display:flex;justify-content:center;max-width:460px;margin-bottom:1.8rem}
+.na-infos{max-width:520px}
+.product_meta{font-size:.82rem;color:var(--gris);margin-top:1.5rem;display:grid;gap:.3rem}
+.woocommerce-tabs{grid-column:1/-1;margin-top:3rem;border-top:1px solid var(--ligne);padding-top:2rem}
+.woocommerce-tabs ul.tabs{list-style:none;display:flex;gap:2rem;margin-bottom:1.5rem}
+.woocommerce-tabs ul.tabs li a{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;padding-bottom:.4rem}
+.woocommerce-tabs ul.tabs li.active a{border-bottom:1px solid var(--or)}
+.woocommerce-tabs h2{display:none}
+.woocommerce-tabs table{border-collapse:collapse}
+.woocommerce-tabs th,.woocommerce-tabs td{padding:.5rem 1.5rem .5rem 0;text-align:left;border-bottom:1px solid var(--ligne)}
+.related,.upsells{grid-column:1/-1;margin-top:4rem}
+.related > h2,.upsells > h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,3.5vw,3rem);margin-bottom:2rem}
+
+/* panier & commande (blocs ou shortcodes) */
+.na-contenu{padding-bottom:2rem}
+.woocommerce-cart-form table,.shop_table{width:100%;border-collapse:collapse}
+.shop_table th{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;text-align:left;padding:.8rem .6rem;border-bottom:1px solid var(--ligne)}
+.shop_table td{padding:1.1rem .6rem;border-bottom:1px solid var(--ligne);vertical-align:middle}
+.shop_table .product-thumbnail img{width:80px;aspect-ratio:3/4;object-fit:cover}
+.shop_table .product-name a{font-family:var(--serif);font-size:1.25rem}
+.shop_table a.remove{font-size:1.4rem;color:var(--gris)}
+.coupon{display:flex;gap:.5rem}
+.coupon input,.woocommerce form .input-text,.woocommerce form select{font:inherit;padding:.75rem .9rem;border:1px solid var(--ligne);background:var(--ivoire);width:100%}
+.woocommerce button.button,.woocommerce a.button:not(.checkout-button){font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;padding:.8rem 1.2rem;border:1px solid var(--encre);transition:.25s}
+.woocommerce button.button:hover,.woocommerce a.button:not(.checkout-button):hover{background:var(--encre);color:var(--ivoire)}
+.cart-collaterals{display:flex;justify-content:flex-end;margin-top:2.5rem}
+.cart_totals{background:#fff;border:1px solid var(--ligne);padding:2rem;width:min(440px,100%)}
+.cart_totals h2,#order_review_heading,.woocommerce-billing-fields h3,.woocommerce-additional-fields h3{font-family:var(--serif);font-weight:500;font-size:1.7rem;margin-bottom:1rem}
+.wc-proceed-to-checkout{display:grid;gap:.7rem;margin-top:1.4rem}
+.na-wa-panier{justify-content:center}
+.woocommerce form .form-row{margin-bottom:1rem}
+.woocommerce form .form-row label{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;margin-bottom:.35rem}
+.woocommerce form .form-row .required{color:var(--bordeaux);text-decoration:none}
+form.checkout{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem}
+form.checkout #customer_details,form.checkout > .woocommerce-NoticeGroup{grid-column:1}
+form.checkout #order_review_heading{grid-column:2;grid-row:1}
+form.checkout #order_review{grid-column:2;grid-row:1;margin-top:3rem;background:#fff;border:1px solid var(--ligne);padding:1.6rem;align-self:start}
+.wc_payment_methods{list-style:none;margin:1rem 0}
+.woocommerce-checkout-payment .place-order{display:grid;gap:1rem}
+
+@media (max-width:1024px){
+  .na-fiche div.product,form.checkout{grid-template-columns:1fr;gap:2.4rem}
+  form.checkout #order_review_heading,form.checkout #order_review{grid-column:1;grid-row:auto;margin-top:0}
+}
+@media (max-width:760px){
+  .shop_table thead{display:none}
+  .shop_table tr{display:grid;grid-template-columns:80px 1fr;gap:.2rem 1rem;padding:1rem 0;border-bottom:1px solid var(--ligne)}
+  .shop_table td{border:0;padding:.2rem 0}
+  .shop_table td.product-thumbnail{grid-row:span 4}
+  .cart-collaterals{justify-content:stretch}
+}

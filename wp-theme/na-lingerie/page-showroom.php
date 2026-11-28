@@ -1,0 +1,37 @@
+<?php
+/* Template Name: N&A — Showroom */
+get_header(); ?>
+<main>
+	<?php na_tete( 'Notre <em>histoire</em>', 'من نحن', 'Accueil / Le showroom' ); ?>
+	<section><div class="wrap histoire">
+		<img src="<?php echo na_img( 'boutique/vitrine-saidi.webp' ); ?>" alt="Les vitrines éclairées du showroom N&A" class="revele">
+		<div class="revele">
+			<span class="surtitre">N&amp;A · Lingerie &amp; Belly Dance 🇲🇦🇪🇬</span>
+			<h2>Entre le Maroc et l'Égypte, <em>un goût pour ce qui brille.</em></h2>
+			<p>N&amp;A est née sur Instagram, d'une idée simple : que chaque femme puisse se sentir belle chez elle, sans dépenser une fortune. Nuisettes, lingerie, robes du soir : on choisit des pièces sexy mais confortables, et on garde des prix abordables.</p>
+			<p>Puis il y a eu la danse. Nos badlas viennent de la tradition égyptienne du raqs sharqi : perles, cristaux, pièces dorées brodées à la main. Aujourd'hui elles ont leurs propres vitrines au showroom, éclairées comme des bijoux.</p>
+			<p>Plus de 54 000 clientes nous suivent, et beaucoup nous envoient leurs photos : vous les retrouvez dans nos stories « Client reviews ».</p>
+		</div>
+	</div></section>
+	<section style="background:var(--creme)"><div class="wrap">
+		<div class="titre"><h2>Ce qui nous <em>tient à cœur</em></h2></div>
+		<div class="valeurs">
+			<article class="revele"><b>01</b><h3>Sexy</h3><p>Des coupes qui mettent en valeur toutes les silhouettes, du S au XXL.</p></article>
+			<article class="revele"><b>02</b><h3>Confortable</h3><p>Matières douces, dentelles qui ne grattent pas, tailles vérifiées avec vous.</p></article>
+			<article class="revele"><b>03</b><h3>Abordable</h3><p>Des nuisettes dès 199 DH, la livraison souvent offerte, et des promos régulières.</p></article>
+		</div>
+	</div></section>
+	<section><div class="wrap histoire">
+		<div class="revele">
+			<span class="surtitre">Le showroom</span>
+			<h2>Venez <em>essayer.</em></h2>
+			<p>Nos vitrines en bois éclairées accueillent les badlas, les nuisettes de mariée et les nouveautés de la semaine. Demandez l'adresse et les horaires sur WhatsApp : on vous envoie la localisation.</p>
+			<p style="margin-top:2rem"><a class="btn btn--noir" href="<?php echo esc_url( na_wa( "Salam N&A, pouvez-vous m'envoyer la localisation du showroom ?" ) ); ?>" target="_blank" rel="noopener">Recevoir la localisation</a></p>
+		</div>
+		<img src="<?php echo na_img( 'boutique/vitrine-raqs.webp' ); ?>" alt="Vitrine des badlas de danse" class="revele" style="aspect-ratio:3/4">
+	</div></section>
+	<?php while ( have_posts() ) : the_post(); if ( trim( get_the_content() ) ) : ?>
+		<section><div class="wrap na-contenu"><?php the_content(); ?></div></section>
+	<?php endif; endwhile; ?>
+</main>
+<?php get_footer();
