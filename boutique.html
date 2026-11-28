@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<title>Boutique — N&A</title>
+<meta name="description" content="Nuisettes, robes de soirée, badlas de danse orientale et badla saïdi. Livraison partout au Maroc.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 28'><path fill='%23c9a35b' d='M3 24h38v3H3zM4 22 1 6l11 8 10-13 10 13 11-8-3 16z'/></svg>">
+</head>
+<body data-page="boutique">
+<main>
+  <div class="page-tete"><p class="fil">Accueil / Boutique</p><h1 id="titre-page">La <em>boutique</em></h1><span class="ar" id="titre-ar">كل المنتجات</span></div>
+  <section class="boutique"><div class="wrap">
+    <div class="filtres">
+      <div class="filtres__cats" id="cats"></div>
+      <div style="display:flex;gap:1.2rem;align-items:center"><span class="compte" id="compte"></span>
+        <select id="tri" aria-label="Trier"><option value="defaut">Mise en avant</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select></div>
+    </div>
+    <div class="grille" id="produits"></div>
+  </div></section>
+</main>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
