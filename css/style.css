@@ -2,17 +2,20 @@
    Palette tirée du showroom : noyer, lumière LED dorée, ivoire, bordeaux. */
 
 :root{
-  --noyer:#2b1a12;
-  --espresso:#160e0a;
-  --bois:#5a3a26;
-  --or:#c9a35b;
-  --or-clair:#f1d592;
-  --ivoire:#f7f1e7;
-  --creme:#efe5d4;
-  --bordeaux:#7b1a2c;
-  --encre:#231915;
-  --gris:#7d6f66;
-  --ligne:#e2d6c3;
+  --noyer:#3a1d22;
+  --espresso:#2a1418;
+  --bois:#7a4a52;
+  --or:#c98a8f;
+  --or-clair:#f4c9c6;
+  --ivoire:#fbf4f1;
+  --creme:#f4e3df;
+  --bordeaux:#a3405a;
+  --encre:#2a1418;
+  --gris:#8a6a6e;
+  --ligne:#ecd6d2;
+  --heros-a:#e9c8c4;
+  --heros-b:#f8ebe8;
+  --heros-txt:#2a1418;
   --serif:"Cormorant Garamond", Georgia, serif;
   --sans:"Jost", "Helvetica Neue", Arial, sans-serif;
   --ar:"Amiri", "Times New Roman", serif;
@@ -318,3 +321,17 @@ section.boutique{padding-top:0}
   .ligne-panier img{width:76px}
   .ligne-panier .px{grid-column:2}
 }
+
+/* thème rose poudré : héros clair */
+.heros h1 em,.heros__chiffres b{color:var(--bordeaux)}
+.heros .ar{color:var(--or)}
+.heros p{color:#6b4b4f}
+.heros .btn:not(.btn--or){color:var(--encre)}
+.heros__chiffres{border-top-color:rgba(163,64,90,.2)}
+.heros__chiffres span{color:var(--gris)}
+.btn--or{color:#fff}
+.btn--or:hover{background:var(--bordeaux);border-color:var(--bordeaux);color:#fff}
+.niche{box-shadow:0 0 0 1px rgba(201,138,143,.45),0 30px 60px rgba(42,20,24,.25)}
+.raqs p,.heros__chiffres span{color:#d9bfc2}
+.heros__chiffres span{color:var(--gris)}
+.pied{color:#cfb3b6}
