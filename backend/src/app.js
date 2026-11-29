@@ -12,6 +12,7 @@ import { errorHandler, notFound } from "./middlewares/errorHandler.js";
 export function createApp() {
   const app = express();
   app.disable("x-powered-by");
+  if (env.onVercel || env.nodeEnv === "production") app.set("trust proxy", 1);
   app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" }, contentSecurityPolicy: false }));
   app.use(cors({ origin: env.corsOrigin }));
   app.use(express.json({ limit: "1mb" }));

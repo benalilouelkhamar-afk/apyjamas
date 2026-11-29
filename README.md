@@ -110,3 +110,14 @@ Le site complet est alors servi sur le port de l'API (4000 par défaut).
 ## Maquette HTML
 
 Les fichiers `.html`, `css/`, `js/` et `images/` à la racine sont la première maquette statique (sans serveur). Le dossier `wp-theme/` contient le thème WordPress / WooCommerce.
+
+## Déploiement sur Vercel
+
+Le fichier `vercel.json` configure tout : le frontend est construit dans `frontend/dist` et l'API Express tourne comme fonction serverless (`api/index.js`), sur le même domaine.
+
+Variables d'environnement à définir dans Vercel (Settings → Environment Variables) :
+
+- `JWT_SECRET` : une longue chaîne aléatoire
+- `ADMIN_EMAIL`, `ADMIN_PASSWORD` : compte admin créé au premier démarrage
+- **Base de données** : sans configuration, l'API utilise SQLite dans `/tmp`, qui est **effacé régulièrement** par Vercel (commandes et modifications perdues). Pour un vrai site, ajoutez une base Postgres (par exemple Neon depuis le Marketplace Vercel) puis définissez `DB_CLIENT=pg` et `DATABASE_URL`. Les tables et les produits de départ sont créés automatiquement.
+- Les photos envoyées depuis l'admin sont aussi stockées dans `/tmp` sur Vercel : elles ne restent pas. Pour les garder, il faudra un stockage externe (Vercel Blob, Cloudinary…).

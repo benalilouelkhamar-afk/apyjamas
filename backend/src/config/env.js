@@ -5,7 +5,12 @@ import { fileURLToPath } from "node:url";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
+/* Sur Vercel, seul /tmp est inscriptible (et il est vidé entre deux démarrages) */
+const onVercel = Boolean(process.env.VERCEL);
+const writable = (p, fallback) => (p ? path.resolve(ROOT, p) : onVercel ? fallback : null);
+
 export const env = {
+  onVercel,
   port: Number(process.env.PORT) || 4000,
   nodeEnv: process.env.NODE_ENV || "development",
   isTest: process.env.NODE_ENV === "test",
@@ -14,10 +19,10 @@ export const env = {
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || "7d",
   db: {
     client: process.env.DB_CLIENT || "better-sqlite3",
-    filename: path.resolve(ROOT, process.env.DB_FILENAME || "./data/boutique.db"),
+    filename: writable(process.env.DB_FILENAME, "/tmp/boutique.db") || path.resolve(ROOT, "./data/boutique.db"),
     url: process.env.DATABASE_URL
   },
-  uploadDir: path.resolve(ROOT, process.env.UPLOAD_DIR || "./uploads"),
+  uploadDir: writable(process.env.UPLOAD_DIR, "/tmp/uploads") || path.resolve(ROOT, "./uploads"),
   admin: { email: process.env.ADMIN_EMAIL || "admin@na-store.ma", password: process.env.ADMIN_PASSWORD || "na2026" }
 };
 
