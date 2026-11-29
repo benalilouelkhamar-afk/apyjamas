@@ -1,5 +1,9 @@
 /* Schéma initial de la boutique */
 export async function up(knex) {
+  /* MySQL n'accepte pas de valeur par défaut sur une colonne TEXT : l'application les remplit toujours */
+  const mysql = knex.client.config.client === "mysql2";
+  const text = (t, name, def) => (mysql ? t.text(name) : t.text(name).defaultTo(def));
+
   await knex.schema.createTable("categories", (t) => {
     t.increments("id");
     t.string("slug", 80).notNullable().unique();
@@ -19,10 +23,10 @@ export async function up(knex) {
     t.integer("price").nullable().comment("DH ; null = prix sur WhatsApp");
     t.integer("old_price").nullable();
     t.string("badge", 30).nullable();
-    t.text("description").defaultTo("");
-    t.text("sizes").defaultTo("[]");
-    t.text("colors").defaultTo("[]");
-    t.text("images").defaultTo("[]");
+    text(t, "description", "");
+    text(t, "sizes", "[]");
+    text(t, "colors", "[]");
+    text(t, "images", "[]");
     t.integer("stock").notNullable().defaultTo(0);
     t.boolean("active").notNullable().defaultTo(true);
     t.boolean("featured").notNullable().defaultTo(false);
@@ -45,7 +49,7 @@ export async function up(knex) {
     t.integer("total").notNullable();
     t.string("coupon", 30).nullable();
     t.string("status", 20).notNullable().defaultTo("nouvelle").index();
-    t.text("admin_note").defaultTo("");
+    text(t, "admin_note", "");
     t.timestamps(true, true);
   });
 

@@ -20,7 +20,12 @@ export const env = {
   db: {
     client: process.env.DB_CLIENT || "better-sqlite3",
     filename: writable(process.env.DB_FILENAME, "/tmp/boutique.db") || path.resolve(ROOT, "./data/boutique.db"),
-    url: process.env.DATABASE_URL
+    url: process.env.DATABASE_URL,
+    host: process.env.DB_HOST || "127.0.0.1",
+    port: Number(process.env.DB_PORT) || 3306,
+    user: process.env.DB_USER || "root",
+    password: process.env.DB_PASSWORD || "",
+    name: process.env.DB_NAME || "na_boutique"
   },
   uploadDir: writable(process.env.UPLOAD_DIR, "/tmp/uploads") || path.resolve(ROOT, "./uploads"),
   admin: { email: process.env.ADMIN_EMAIL || "admin@na-store.ma", password: process.env.ADMIN_PASSWORD || "na2026" }

@@ -44,10 +44,28 @@ Copiez `backend/.env.example` en `backend/.env` :
 
 - `PORT`, `CORS_ORIGIN`
 - `JWT_SECRET` : obligatoire en production, une longue chaîne aléatoire
-- `DB_CLIENT=better-sqlite3` + `DB_FILENAME`, ou `DB_CLIENT=pg` + `DATABASE_URL`
+- `DB_CLIENT=better-sqlite3` + `DB_FILENAME`, `DB_CLIENT=mysql2` + `DB_HOST`/`DB_USER`/`DB_PASSWORD`/`DB_NAME`, ou `DB_CLIENT=pg` + `DATABASE_URL`
 - `ADMIN_EMAIL`, `ADMIN_PASSWORD` : compte admin créé par le seed
 
 Côté frontend, `frontend/.env.example` permet de changer l'adresse de l'API utilisée par le proxy Vite (`VITE_API_PROXY`).
+
+## Base MySQL (phpMyAdmin, XAMPP, WAMP)
+
+1. Dans phpMyAdmin, créez une base `na_boutique` (interclassement `utf8mb4_unicode_ci`).
+2. Onglet **Importer** → choisissez `database/na_boutique.sql` → Exécuter.
+3. Créez `backend/.env` :
+   ```
+   DB_CLIENT=mysql2
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_USER=root
+   DB_PASSWORD=
+   DB_NAME=na_boutique
+   JWT_SECRET=une-longue-chaine-aleatoire
+   ```
+4. `npm run dev` à la racine.
+
+Sans import, le serveur crée aussi les tables et les données tout seul au premier démarrage, dans la base indiquée.
 
 ## Structure
 
@@ -119,5 +137,5 @@ Variables d'environnement à définir dans Vercel (Settings → Environment Vari
 
 - `JWT_SECRET` : une longue chaîne aléatoire
 - `ADMIN_EMAIL`, `ADMIN_PASSWORD` : compte admin créé au premier démarrage
-- **Base de données** : sans configuration, l'API utilise SQLite dans `/tmp`, qui est **effacé régulièrement** par Vercel (commandes et modifications perdues). Pour un vrai site, ajoutez une base Postgres (par exemple Neon depuis le Marketplace Vercel) puis définissez `DB_CLIENT=pg` et `DATABASE_URL`. Les tables et les produits de départ sont créés automatiquement.
+- **Base de données** : sans configuration, l'API utilise SQLite dans `/tmp`, qui est **effacé régulièrement** par Vercel (commandes et modifications perdues). Pour un vrai site, ajoutez une base hébergée en ligne : MySQL (`DB_CLIENT=mysql2` + `DATABASE_URL=mysql://…`) ou Postgres (Neon, `DB_CLIENT=pg` + `DATABASE_URL`). Une base MySQL locale (XAMPP) n'est pas joignable depuis Vercel. Les tables et les produits de départ sont créés automatiquement.
 - Les photos envoyées depuis l'admin sont aussi stockées dans `/tmp` sur Vercel : elles ne restent pas. Pour les garder, il faudra un stockage externe (Vercel Blob, Cloudinary…).

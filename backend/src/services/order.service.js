@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { db } from "../db/knex.js";
+import { db, insertId } from "../db/knex.js";
 import { ApiError } from "../utils/ApiError.js";
 import { quoteCart } from "./cart.service.js";
 
@@ -20,11 +20,10 @@ export async function createOrder(input) {
     }
     if (q.coupon) await trx("coupons").where("code", q.coupon).increment("uses", 1);
     const ref = "NA-" + crypto.randomBytes(3).toString("hex").toUpperCase();
-    const [row] = await trx("orders").insert({
+    const orderId = await insertId(trx("orders").insert({
       ref, customer_name: input.name, phone: input.phone, city: input.city, address: input.address, note: input.note,
-      subtotal: q.subtotal, shipping: q.shipping, discount: q.discount, total: q.total, coupon: q.coupon
-    }).returning("id");
-    const orderId = typeof row === "object" ? row.id : row;
+      admin_note: "", subtotal: q.subtotal, shipping: q.shipping, discount: q.discount, total: q.total, coupon: q.coupon
+    }));
     await trx("order_items").insert(q.items.map((l) => ({ ...l, order_id: orderId })));
     return orderId;
   }).then(getOrder);
@@ -47,7 +46,7 @@ export async function trackOrder(ref, phone) {
 export async function listOrders({ status, q } = {}) {
   const query = db("orders").orderBy("id", "desc").limit(500);
   if (status && STATUSES.includes(status)) query.where({ status });
-  if (q) query.where((w) => ["ref", "customer_name", "phone", "city"].forEach((c, i) => (i ? w.orWhereLike(c, `%${q}%`) : w.whereLike(c, `%${q}%`))));
+  if (q) query.where((w) => ["ref", "customer_name", "phone", "city"].forEach((c, i) => (i ? w.orWhereILike(c, `%${q}%`) : w.whereILike(c, `%${q}%`))));
   return withItems(await query);
 }
 

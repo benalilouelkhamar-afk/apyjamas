@@ -13,3 +13,10 @@ export async function initDatabase() {
   }
   return false;
 }
+
+/* INSERT qui renvoie l'id créé, quel que soit le moteur (RETURNING n'existe pas en MySQL) */
+export async function insertId(query) {
+  const supportsReturning = !["mysql2", "mysql"].includes(db.client.config.client);
+  const [row] = await (supportsReturning ? query.returning("id") : query);
+  return typeof row === "object" ? row.id : row;
+}

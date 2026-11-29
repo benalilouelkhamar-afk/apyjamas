@@ -1,4 +1,4 @@
-import { db } from "../db/knex.js";
+import { db, insertId } from "../db/knex.js";
 import { slugify } from "../utils/slugify.js";
 import { ApiError } from "../utils/ApiError.js";
 
@@ -11,8 +11,8 @@ const row = (d) => ({ name: d.name, slug: slugify(d.slug || d.name), name_ar: d.
 export async function createCategory(d) {
   if (await db("categories").where({ slug: slugify(d.slug || d.name) }).first()) throw ApiError.conflict("Cette catégorie existe déjà.");
   const { max } = await db("categories").max({ max: "position" }).first();
-  const [r] = await db("categories").insert({ ...row(d), position: (max || 0) + 1 }).returning("id");
-  return db("categories").where({ id: typeof r === "object" ? r.id : r }).first();
+  const r = await insertId(db("categories").insert({ ...row(d), position: (max || 0) + 1 }));
+  return db("categories").where({ id: r }).first();
 }
 
 export async function updateCategory(id, d) {

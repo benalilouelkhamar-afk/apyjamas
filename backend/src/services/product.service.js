@@ -1,4 +1,4 @@
-import { db } from "../db/knex.js";
+import { db, insertId } from "../db/knex.js";
 import { slugify } from "../utils/slugify.js";
 import { ApiError } from "../utils/ApiError.js";
 
@@ -19,7 +19,7 @@ export async function listProducts({ cat, q, sort, featured, slugs } = {}, { inc
   const query = base();
   if (!includeInactive) query.where("p.active", true);
   if (cat) query.where("c.slug", cat);
-  if (q) query.where((w) => w.whereLike("p.name", `%${q}%`).orWhereLike("p.description", `%${q}%`));
+  if (q) query.where((w) => w.whereILike("p.name", `%${q}%`).orWhereILike("p.description", `%${q}%`));
   if (featured) query.where("p.featured", true);
   const slugList = slugs ? slugs.split(",").slice(0, 30) : null;
   if (slugList) query.whereIn("p.slug", slugList);
@@ -61,8 +61,8 @@ const toRow = async (data, id) => ({
 
 export async function createProduct(data) {
   const { max } = await db("products").max({ max: "position" }).first();
-  const [row] = await db("products").insert({ ...(await toRow(data, 0)), position: (max || 0) + 1 }).returning("id");
-  return getProductById(typeof row === "object" ? row.id : row);
+  const row = await insertId(db("products").insert({ ...(await toRow(data, 0)), position: (max || 0) + 1 }));
+  return getProductById(row);
 }
 
 export async function updateProduct(id, data) {

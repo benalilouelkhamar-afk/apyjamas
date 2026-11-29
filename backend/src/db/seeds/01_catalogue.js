@@ -11,8 +11,8 @@ export async function seed(knex) {
 
   const ids = {};
   for (const [i, c] of CATEGORIES.entries()) {
-    const [row] = await knex("categories").insert({ slug: c.id, name: c.nom, name_ar: c.ar, description: c.texte, image: img(c.image), position: i }).returning("id");
-    ids[c.id] = typeof row === "object" ? row.id : row;
+    await knex("categories").insert({ slug: c.id, name: c.nom, name_ar: c.ar, description: c.texte, image: img(c.image), position: i });
+    ids[c.id] = (await knex("categories").where("slug", c.id).first("id")).id;
   }
 
   await knex("products").insert(PRODUITS.map((p, i) => ({
