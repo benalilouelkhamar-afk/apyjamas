@@ -1,0 +1,19 @@
+{
+  "name": "na-boutique",
+  "version": "1.0.0",
+  "private": true,
+  "description": "N&A — boutique lingerie & danse orientale : frontend React (Vite) + API Express",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install",
+    "dev": "concurrently -k -n api,web -c magenta,cyan \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix backend start",
+    "test": "npm --prefix backend test",
+    "lint": "npm --prefix frontend run lint",
+    "db:reset": "npm --prefix backend run db:reset"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

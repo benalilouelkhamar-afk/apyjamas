@@ -1,23 +1,112 @@
-# N&A — site vitrine & boutique (maquette)
+# N&A — Boutique lingerie & Raqs Sharqi
 
-Site multi-pages en HTML / CSS / JS pur pour la page Instagram [@n_apyjamas](https://www.instagram.com/n_apyjamas/) : lingerie, nuisettes, robes de soirée et badlas de danse orientale.
+Boutique en ligne pour [@n_apyjamas](https://www.instagram.com/n_apyjamas/) : nuisettes, pyjamas, robes de soirée et badlas de danse orientale.
 
-Ouvrez `index.html` dans un navigateur (ou servez le dossier avec n'importe quel serveur statique).
+- **frontend/** : React 19 + Vite + React Router (boutique + espace admin)
+- **backend/** : API REST Express 5 + Knex (SQLite par défaut, PostgreSQL possible)
 
-## Pages
-- `index.html` — accueil (vitrine, univers, coups de cœur, collection Raqs Sharqi, Instagram)
-- `boutique.html` — catalogue avec filtres (`?cat=nuit|soiree|raqs|saidi`) et tri
-- `produit.html?id=...` — fiche produit (couleur, taille, quantité, commande WhatsApp)
-- `raqs-sharqi.html` — collection danse orientale
-- `showroom.html` — histoire & showroom
-- `contact.html` — contact, FAQ, vente en gros
-- `panier.html` — panier (localStorage) envoyé en commande sur WhatsApp
-- `404.html`
+Paiement à la livraison, commande aussi possible sur WhatsApp.
 
-## Modifier le contenu
-Tout est dans `js/data.js` : numéro WhatsApp, catégories, produits (nom, prix, ancien prix, badge, tailles, couleurs, photos, description). `prix: null` affiche « Prix sur WhatsApp ».
+## Démarrage rapide
 
-Les prix sont repris des publications Instagram quand ils y figurent ; les autres sont indicatifs et à confirmer avec la boutique.
+Prérequis : **Node.js 22 ou plus**.
 
-## Photos
-Toutes les photos viennent de la page Instagram de N&A (`images/`), converties en WebP.
+```bash
+npm run install:all   # installe la racine, le backend et le frontend
+npm run dev           # lance l'API (port 4000) et le site (port 5173)
+```
+
+Ouvrez http://localhost:5173. Pour l'admin, allez sur http://localhost:5173/admin avec `admin@na-store.ma` / `na2026` (changez le mot de passe dans Réglages).
+
+Au premier lancement, la base `backend/data/boutique.db` est créée et remplie toute seule (catégories, 19 produits, code `BIENVENUE10`).
+
+Vous pouvez aussi lancer chaque partie dans son propre terminal :
+
+```bash
+cd backend && npm install && npm run dev
+cd frontend && npm install && npm run dev
+```
+
+## Scripts (racine)
+
+| Commande | Rôle |
+|---|---|
+| `npm run dev` | API + frontend en mode développement |
+| `npm run build` | build de production du frontend (`frontend/dist`) |
+| `npm start` | API en production ; elle sert aussi `frontend/dist` sur le même port |
+| `npm test` | tests de l'API (node:test + supertest) |
+| `npm run lint` | ESLint du frontend |
+| `npm run db:reset` | remet la base à zéro avec les données de départ |
+
+## Configuration
+
+Copiez `backend/.env.example` en `backend/.env` :
+
+- `PORT`, `CORS_ORIGIN`
+- `JWT_SECRET` : obligatoire en production, une longue chaîne aléatoire
+- `DB_CLIENT=better-sqlite3` + `DB_FILENAME`, ou `DB_CLIENT=pg` + `DATABASE_URL`
+- `ADMIN_EMAIL`, `ADMIN_PASSWORD` : compte admin créé par le seed
+
+Côté frontend, `frontend/.env.example` permet de changer l'adresse de l'API utilisée par le proxy Vite (`VITE_API_PROXY`).
+
+## Structure
+
+```
+backend/
+  src/
+    config/        variables d'environnement
+    db/            connexion Knex, migrations, seeds, données de départ
+    middlewares/   auth JWT, validation zod, upload (multer), erreurs
+    validators/    schémas zod
+    services/      logique métier (produits, panier, commandes, stats…)
+    controllers/   lecture de la requête → service → réponse
+    routes/        routes publiques et routes /api/admin
+    utils/
+    app.js         création de l'application Express
+    server.js      démarrage (migrations + seed auto)
+  tests/
+  uploads/         photos envoyées depuis l'admin
+
+frontend/
+  public/img/      photos des produits
+  src/
+    app/           App + providers
+    routes/        routeur, route protégée
+    layouts/       layout boutique, layout admin
+    pages/shop/    accueil, boutique, fiche produit, panier, commande, suivi…
+    pages/admin/   tableau de bord, commandes, produits, catégories, codes promo, clientes, réglages
+    components/    ui, layout, product, cart, home, admin
+    context/       réglages, panier, auth
+    hooks/         useAsync, useCartQuote, useDebounce…
+    services/      appels à l'API (http, catalogue, commandes, admin)
+    constants/ utils/ styles/
+```
+
+## API
+
+Publique (`/api`) :
+- `GET /settings`, `GET /categories`
+- `GET /products?cat=&q=&sort=`, `GET /products/:slug`
+- `POST /cart/quote` : calcul du panier, de la remise et de la livraison
+- `POST /orders` : passer une commande
+- `GET /orders/track?ref=- `POST /orders/track` : suivi par référence + téléphonephone=` : suivi par référence + téléphone
+
+Admin (`/api/admin`, jeton JWT) :
+- `POST /login`, `GET /me`, `PUT /password`, `GET /stats`
+- `GET|PATCH|DELETE /orders/:id`, `GET /customers`
+- CRUD `/products`, `/categories`, `/coupons`, `POST /upload`
+- `GET|PUT /settings`
+
+## Mise en production
+
+```bash
+npm run install:all
+npm run build
+NODE_ENV=production JWT_SECRET=... npm start
+```
+
+Le site complet est alors servi sur le port de l'API (4000 par défaut).
+
+## Maquette HTML
+
+Les fichiers `.html`, `css/`, `js/` et `images/` à la racine sont la première maquette statique (sans serveur). Le dossier `wp-theme/` contient le thème WordPress / WooCommerce.
