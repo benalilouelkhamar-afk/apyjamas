@@ -27,6 +27,13 @@ export const env = {
     password: process.env.DB_PASSWORD || "",
     name: process.env.DB_NAME || "na_boutique"
   },
+  /* source du catalogue et des commandes : "local" (base SQL) ou "woocommerce" (API REST) */
+  dataSource: (process.env.DATA_SOURCE || "local").toLowerCase(),
+  woo: {
+    url: (process.env.WC_URL || "").replace(/\/+$/, ""),
+    key: process.env.WC_CONSUMER_KEY || "",
+    secret: process.env.WC_CONSUMER_SECRET || ""
+  },
   uploadDir: writable(process.env.UPLOAD_DIR, "/tmp/uploads") || path.resolve(ROOT, "./uploads"),
   admin: { email: process.env.ADMIN_EMAIL || "admin@na-store.ma", password: process.env.ADMIN_PASSWORD || "na2026" }
 };

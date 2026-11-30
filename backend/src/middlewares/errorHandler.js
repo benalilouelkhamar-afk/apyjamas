@@ -1,5 +1,6 @@
 import multer from "multer";
 import { ApiError } from "../utils/ApiError.js";
+
 import { env } from "../config/env.js";
 
 export function notFound(req, res, next) {
@@ -11,5 +12,6 @@ export function errorHandler(err, req, res, next) { // eslint-disable-line no-un
   if (err?.type === "entity.parse.failed") err = ApiError.badRequest("JSON invalide.");
   const status = err.status || 500;
   if (status >= 500 && !env.isTest) console.error(err);
-  res.status(status).json({ error: status >= 500 ? "Erreur serveur." : err.message, ...(err.details ? { details: err.details } : {}) });
+  const visible = status < 500 || err instanceof ApiError;
+  res.status(status).json({ error: visible ? err.message : "Erreur serveur.", ...(err.details ? { details: err.details } : {}) });
 }

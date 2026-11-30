@@ -1,9 +1,9 @@
-import { quoteCart } from "../services/cart.service.js";
 import * as orders from "../services/order.service.js";
+import { shop } from "../services/provider.js";
 
-export const quote = async (req, res) => res.json(await quoteCart(req.body.items, req.body.coupon));
-export const create = async (req, res) => res.status(201).json(await orders.createOrder(req.body));
-export const track = async (req, res) => res.json(await orders.trackOrder(req.validQuery.ref, req.validQuery.phone));
+export const quote = async (req, res) => res.json(await shop.quoteCart(req.body.items, req.body.coupon));
+export const create = async (req, res) => res.status(201).json(await shop.createOrder(req.body));
+export const track = async (req, res) => res.json(await shop.trackOrder(req.validQuery.ref, req.validQuery.phone));
 
 /* admin */
 export const list = async (req, res) => res.json(await orders.listOrders(req.query));

@@ -67,6 +67,30 @@ Côté frontend, `frontend/.env.example` permet de changer l'adresse de l'API ut
 
 Sans import, le serveur crée aussi les tables et les données tout seul au premier démarrage, dans la base indiquée.
 
+## Brancher le site sur WooCommerce (API REST)
+
+Le site React peut lire les produits et créer les commandes directement dans WooCommerce.
+L'API Express sert alors de pont : les clés WooCommerce restent sur le serveur.
+
+1. WordPress : Réglages > Permaliens > « Titre de la publication » > Enregistrer.
+2. WooCommerce > Réglages > Avancé > API REST > Ajouter une clé (droits **Lecture/Écriture**).
+3. Dans `backend/.env` :
+   ```
+   DATA_SOURCE=woocommerce
+   WC_URL=http://localhost/apyjamas
+   WC_CONSUMER_KEY=ck_...
+   WC_CONSUMER_SECRET=cs_...
+   ```
+4. `npm run dev`.
+
+Ce qui passe par WooCommerce : catégories, produits (prix, promos, tailles, couleurs, photos, stock, badge),
+codes promo, commandes (paiement à la livraison, variation choisie) et suivi de commande.
+Les commandes se gèrent dans WooCommerce ; l'admin du site React renvoie vers WooCommerce.
+Frais de livraison : Réglages du site (30 DH, offerte dès 299 DH par défaut).
+
+En HTTPS les clés sont envoyées en authentification Basic ; en HTTP (XAMPP) la requête est signée en OAuth 1.0a,
+comme l'exige WooCommerce. Un WordPress local (XAMPP) n'est pas joignable depuis Vercel : en ligne, il faut un WordPress hébergé.
+
 ## Structure
 
 ```
