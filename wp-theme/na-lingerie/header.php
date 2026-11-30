@@ -33,7 +33,7 @@ $panier = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : '#';
 	<button class="burger" aria-label="Menu" aria-controls="nav"><span></span><span></span><span></span></button>
 	<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="logo" aria-label="<?php bloginfo( 'name' ); ?>"><?php echo na_icone( 'couronne' ); ?><b>N&amp;A</b><small>Lingerie &amp; Belly Dance</small></a>
 	<div class="outils">
-		<a class="cache-m" href="<?php echo esc_url( home_url( '/suivi/' ) ); ?>">Suivi</a>
+		<a class="cache-m" href="<?php echo esc_url( na_page_url( 'suivi' ) ); ?>">Suivi</a>
 		<a href="<?php echo esc_url( $panier ); ?>" class="panier-btn" aria-label="Panier"><?php echo na_icone( 'sac' ); ?><span class="cache-m">Panier</span><i class="na-compteur" style="<?php echo $n ? '' : 'display:none'; ?>"><?php echo (int) $n; ?></i></a>
 	</div>
 </div></header>

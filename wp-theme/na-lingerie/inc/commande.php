@@ -166,7 +166,7 @@ add_action( 'woocommerce_thankyou', function ( $order_id ) {
 		$lignes[] = '• ' . $item->get_name() . ' x' . $item->get_quantity();
 	}
 	$msg = "Salam N&A 👋 Je confirme ma commande " . $order->get_order_number() . " :\n" . implode( "\n", $lignes ) . "\nTotal : " . wp_strip_all_tags( wc_price( $order->get_total() ) );
-	$suivi = add_query_arg( array( 'ref' => $order->get_order_number() ), home_url( '/suivi/' ) );
+	$suivi = add_query_arg( array( 'ref' => $order->get_order_number() ), na_page_url( 'suivi' ) );
 	echo '<div class="na-merci">';
 	echo '<p>Merci ' . esc_html( $order->get_billing_first_name() ) . ' 🌸 Nous vous appelons très vite au <b>' . esc_html( $order->get_billing_phone() ) . '</b> pour confirmer la taille et la livraison. Vous payez à la réception.</p>';
 	printf( '<div class="na-merci__actions"><a class="btn btn--wa" target="_blank" rel="noopener" href="%s">%s Confirmer sur WhatsApp</a><a class="btn btn--ligne" href="%s">Suivre ma commande</a></div>', esc_url( na_wa( $msg ) ), na_icone( 'wa' ), esc_url( $suivi ) );

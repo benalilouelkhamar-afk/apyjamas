@@ -100,10 +100,10 @@ function na_menu_secours() {
 	$shop = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/' );
 	$liens = array(
 		array( $shop, 'Boutique' ),
-		array( home_url( '/categorie-produit/nuit/' ), 'Nuit' ),
-		array( home_url( '/raqs-sharqi/' ), 'Raqs Sharqi' ),
-		array( home_url( '/showroom/' ), 'Le showroom' ),
-		array( home_url( '/contact/' ), 'Contact' ),
+		array( na_cat_url( 'nuit' ), 'Nuit' ),
+		array( na_page_url( 'raqs-sharqi' ), 'Raqs Sharqi' ),
+		array( na_page_url( 'showroom' ), 'Le showroom' ),
+		array( na_page_url( 'contact' ), 'Contact' ),
 	);
 	foreach ( $liens as $l ) printf( '<a href="%s">%s</a>', esc_url( $l[0] ), esc_html( $l[1] ) );
 }

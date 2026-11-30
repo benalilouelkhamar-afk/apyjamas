@@ -46,3 +46,9 @@ function na_cat_url( $slug ) {
 	$t = get_term_by( 'slug', $slug, 'product_cat' );
 	return $t ? get_term_link( $t ) : home_url( '/categorie-produit/' . $slug . '/' );
 }
+
+/* Lien d'une page du thème (marche avec tous les réglages de permaliens) */
+function na_page_url( $slug ) {
+	$p = get_page_by_path( $slug );
+	return $p ? get_permalink( $p ) : home_url( '/' . $slug . '/' );
+}

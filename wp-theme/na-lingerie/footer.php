@@ -16,10 +16,10 @@ $cats = array( 'nuit' => 'Nuisettes & Pyjamas', 'soiree' => 'Robes de soirée', 
 			<?php endforeach; ?>
 		</ul></div>
 		<div><h4>Aide</h4><ul>
-			<li><a href="<?php echo esc_url( home_url( '/contact/#faq' ) ); ?>">Livraison &amp; paiement</a></li>
-			<li><a href="<?php echo esc_url( home_url( '/contact/#faq' ) ); ?>">Guide des tailles</a></li>
-			<li><a href="<?php echo esc_url( home_url( '/contact/#gros' ) ); ?>">Vente en gros</a></li>
-			<li><a href="<?php echo esc_url( home_url( '/showroom/' ) ); ?>">Notre showroom</a></li>
+			<li><a href="<?php echo esc_url( na_page_url( 'contact' ) . '#faq' ); ?>">Livraison &amp; paiement</a></li>
+			<li><a href="<?php echo esc_url( na_page_url( 'contact' ) . '#faq' ); ?>">Guide des tailles</a></li>
+			<li><a href="<?php echo esc_url( na_page_url( 'contact' ) . '#gros' ); ?>">Vente en gros</a></li>
+			<li><a href="<?php echo esc_url( na_page_url( 'showroom' ) ); ?>">Notre showroom</a></li>
 		</ul></div>
 		<div><h4>Nous écrire</h4><ul>
 			<li><a href="<?php echo esc_url( na_wa( 'Salam N&A 👋' ) ); ?>" target="_blank" rel="noopener">WhatsApp <?php echo esc_html( na_opt( 'na_wa_affiche' ) ); ?></a></li>
