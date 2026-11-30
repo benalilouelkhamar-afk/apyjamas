@@ -1,0 +1,6 @@
+{
+  "files.exclude": { "**/node_modules": true, "**/dist": true },
+  "search.exclude": { "**/node_modules": true, "**/dist": true, "images/**": true },
+  "editor.tabSize": 2,
+  "eslint.workingDirectories": ["frontend"]
+}

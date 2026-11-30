@@ -7,6 +7,8 @@ Boutique en ligne pour [@n_apyjamas](https://www.instagram.com/n_apyjamas/) : nu
 
 Paiement à la livraison, commande aussi possible sur WhatsApp.
 
+> 🇲🇦 Guide en darija : [LIRE-MOI-DARIJA.md](LIRE-MOI-DARIJA.md)
+
 ## Démarrage rapide
 
 Prérequis : **Node.js 22 ou plus**.
