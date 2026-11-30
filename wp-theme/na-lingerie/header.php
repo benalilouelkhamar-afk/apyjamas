@@ -9,7 +9,7 @@
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open();
-$bandeau = array( 'Livraison partout au Maroc', 'Paiement à la livraison', 'Emballage discret', 'Commandes en gros sur WhatsApp', 'Badlas brodées à la main' );
+$bandeau = na_bandeau();
 $n = function_exists( 'WC' ) && WC()->cart ? WC()->cart->get_cart_contents_count() : 0;
 $panier = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : '#';
 ?>

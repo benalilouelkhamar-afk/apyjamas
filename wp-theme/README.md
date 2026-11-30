@@ -23,6 +23,16 @@ Le back-office, c'est WordPress + WooCommerce (commandes, produits, stock, clien
 - Suivi de commande (`/suivi/`) : référence NA-xxxx + téléphone.
 - Commande WhatsApp sur chaque fiche et depuis le panier. Produit sans prix = « Prix sur WhatsApp ».
 
+## Tableau de bord N&A (menu « N&A Boutique » dans wp-admin)
+Après connexion, la gérante arrive directement dessus. Tout vient de WooCommerce :
+- **Tableau de bord** : chiffre d'affaires du mois, commandes, à confirmer, ventes des 14 derniers jours,
+  meilleures ventes, dernières commandes, stock bas.
+- **Commandes** : filtres par statut, recherche (réf, nom, téléphone, ville), bouton WhatsApp,
+  bouton « → étape suivante » (Nouvelle → Confirmée → Expédiée → Livrée), annulation, export CSV.
+- **Produits** : stock modifiable sur place, badge, en ligne / masqué, coup de cœur (étoile).
+- **Codes promo** : création, activation, suppression.
+- **Réglages** : WhatsApp, Instagram, slogan, messages du bandeau, frais de livraison et seuil de livraison offerte.
+
 ## Côté administration (WooCommerce > Commandes)
 - Statuts : **Nouvelle (à confirmer) → Confirmée → Expédiée → Livrée** (+ Annulée), aussi en actions groupées.
   La cliente voit l'étape sur la page Suivi. Une commande annulée remet le stock.

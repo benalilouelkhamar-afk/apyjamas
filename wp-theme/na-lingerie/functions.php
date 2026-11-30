@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'NA_VER', '2.0.0' );
+define( 'NA_VER', '2.1.0' );
 define( 'NA_URI', get_template_directory_uri() );
 define( 'NA_DIR', get_template_directory() );
 
@@ -65,6 +65,12 @@ function na_opt( $id ) {
 	);
 	return get_theme_mod( $id, $def[ $id ] ?? '' );
 }
+/* messages du bandeau défilant (modifiables dans N&A Boutique > Réglages) */
+function na_bandeau() {
+	$def = array( 'Livraison partout au Maroc', 'Paiement à la livraison', 'Emballage discret', 'Commandes en gros sur WhatsApp', 'Badlas brodées à la main' );
+	$v   = trim( (string) get_theme_mod( 'na_bandeau', '' ) );
+	return $v ? array_values( array_filter( array_map( 'trim', explode( "\n", $v ) ) ) ) : $def;
+}
 function na_wa( $texte = '' ) {
 	return 'https://wa.me/' . preg_replace( '/\D/', '', na_opt( 'na_whatsapp' ) ) . ( $texte ? '?text=' . rawurlencode( $texte ) : '' );
 }
@@ -87,6 +93,7 @@ if ( class_exists( 'WooCommerce' ) || defined( 'WC_PLUGIN_FILE' ) ) {
 }
 require NA_DIR . '/inc/importer.php';
 require NA_DIR . '/inc/tete.php';
+require NA_DIR . '/inc/admin-na.php';
 
 /* compteur panier en AJAX */
 add_filter( 'woocommerce_add_to_cart_fragments', function ( $f ) {
