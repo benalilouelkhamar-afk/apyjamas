@@ -20,7 +20,7 @@ $mos = array( 'badla-perles-ivoire', 'robe-voile-noire', 'babydoll-plumes', 'bad
 				<p>Nuisettes en dentelle, robes qui épousent la silhouette et badlas brodées perle par perle. Choisies pour vous plaire, à des prix qui restent doux.</p>
 				<div class="actions">
 					<a href="<?php echo esc_url( $shop ); ?>" class="btn btn--or">Découvrir la boutique</a>
-					<a href="<?php echo esc_url( na_cat_url( 'raqs' ) ); ?>" class="btn">Collection Raqs Sharqi</a>
+					<a href="<?php echo esc_url( home_url( '/raqs-sharqi/' ) ); ?>" class="btn">Collection Raqs Sharqi</a>
 				</div>
 				<div class="heros__chiffres">
 					<div><b>54K</b><span>clientes sur Instagram</span></div>
@@ -59,7 +59,7 @@ $mos = array( 'badla-perles-ivoire', 'robe-voile-noire', 'babydoll-plumes', 'bad
 
 	<section><div class="wrap">
 		<div class="titre"><h2>Les <em>coups de cœur</em></h2><a class="lien" href="<?php echo esc_url( $shop ); ?>">Toute la boutique</a></div>
-		<?php na_grille( array( 'peignoir-tulle-blanc', 'robe-lacets-bordeaux', 'nuisette-dentelle-ivoire', 'badla-saidi-bordeaux' ) ); ?>
+		<?php na_vedettes( array( 'peignoir-tulle-blanc', 'robe-lacets-bordeaux', 'nuisette-dentelle-ivoire', 'badla-saidi-bordeaux' ) ); ?>
 	</div></section>
 
 	<section class="raqs"><div class="wrap">
@@ -77,7 +77,7 @@ $mos = array( 'badla-perles-ivoire', 'robe-voile-noire', 'babydoll-plumes', 'bad
 				<li><b>02</b><span>Ceinture rebrodée, franges et chaînettes qui suivent chaque mouvement.</span></li>
 				<li><b>03</b><span>Jupe en voile fluide, fentes hautes, coloris au choix.</span></li>
 			</ul>
-			<a href="<?php echo esc_url( na_cat_url( 'raqs' ) ); ?>" class="btn btn--or">Voir la collection</a>
+			<a href="<?php echo esc_url( home_url( '/raqs-sharqi/' ) ); ?>" class="btn btn--or">Voir la collection</a>
 		</div>
 	</div></section>
 

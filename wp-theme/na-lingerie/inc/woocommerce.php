@@ -64,11 +64,3 @@ add_action( 'woocommerce_proceed_to_checkout', function () {
 	$msg = "Salam N&A 👋 Nouvelle commande :\n\n" . implode( "\n", $lignes ) . "\n\nTotal : " . wp_strip_all_tags( WC()->cart->get_total() ) . "\n\nNom :\nVille :\nAdresse :";
 	printf( '<a class="btn btn--wa na-wa-panier" target="_blank" rel="noopener" href="%s">%s Commander sur WhatsApp</a>', esc_url( na_wa( $msg ) ), na_icone( 'wa' ) );
 }, 25 );
-
-/* Paiement à la livraison seul + champs simplifiés pour le Maroc */
-add_filter( 'woocommerce_checkout_fields', function ( $f ) {
-	foreach ( array( 'billing_company', 'billing_address_2', 'billing_postcode', 'billing_state' ) as $k ) unset( $f['billing'][ $k ] );
-	if ( isset( $f['billing']['billing_email'] ) ) $f['billing']['billing_email']['required'] = false;
-	return $f;
-} );
-add_filter( 'default_checkout_billing_country', function () { return 'MA'; } );

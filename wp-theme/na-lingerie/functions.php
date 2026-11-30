@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'NA_VER', '1.0.0' );
+define( 'NA_VER', '2.0.0' );
 define( 'NA_URI', get_template_directory_uri() );
 define( 'NA_DIR', get_template_directory() );
 
@@ -83,6 +83,7 @@ function na_icone( $nom ) {
 /* ---------- WooCommerce ---------- */
 if ( class_exists( 'WooCommerce' ) || defined( 'WC_PLUGIN_FILE' ) ) {
 	require NA_DIR . '/inc/woocommerce.php';
+	require NA_DIR . '/inc/commande.php';
 }
 require NA_DIR . '/inc/importer.php';
 require NA_DIR . '/inc/tete.php';
@@ -100,7 +101,7 @@ function na_menu_secours() {
 	$liens = array(
 		array( $shop, 'Boutique' ),
 		array( home_url( '/categorie-produit/nuit/' ), 'Nuit' ),
-		array( home_url( '/categorie-produit/raqs/' ), 'Raqs Sharqi' ),
+		array( home_url( '/raqs-sharqi/' ), 'Raqs Sharqi' ),
 		array( home_url( '/showroom/' ), 'Le showroom' ),
 		array( home_url( '/contact/' ), 'Contact' ),
 	);

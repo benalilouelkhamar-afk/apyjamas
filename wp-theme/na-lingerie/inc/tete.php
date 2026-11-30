@@ -9,21 +9,38 @@ function na_tete( $titre, $ar = '', $fil = '' ) { ?>
 	</div>
 <?php }
 
-/* Affiche une grille de produits à partir de leurs slugs */
+/* Affiche une grille de produits à partir de leurs slugs (dans cet ordre) */
 function na_grille( $slugs ) {
-	if ( ! function_exists( 'wc_get_product' ) ) return;
+	$ids = array();
+	foreach ( $slugs as $slug ) {
+		$p = get_page_by_path( $slug, OBJECT, 'product' );
+		if ( $p && 'publish' === $p->post_status ) $ids[] = $p->ID;
+	}
+	na_grille_ids( $ids );
+}
+
+/* Affiche une grille de produits à partir de leurs identifiants */
+function na_grille_ids( $ids ) {
+	if ( ! function_exists( 'wc_get_product' ) || ! $ids ) return;
 	global $post, $product;
 	$ancien = $post;
 	echo '<ul class="grille products">';
-	foreach ( $slugs as $slug ) {
-		$p = get_page_by_path( $slug, OBJECT, 'product' );
-		if ( ! $p ) continue;
-		$post = $p; setup_postdata( $post );
-		$product = wc_get_product( $p->ID );
+	foreach ( $ids as $id ) {
+		$post = get_post( $id );
+		if ( ! $post ) continue;
+		setup_postdata( $post );
+		$product = wc_get_product( $id );
 		wc_get_template_part( 'content', 'product' );
 	}
 	echo '</ul>';
-	$post = $ancien; wp_reset_postdata();
+	$post = $ancien;
+	wp_reset_postdata();
+}
+
+/* Coups de cœur : produits « vedette » WooCommerce, sinon la sélection par défaut */
+function na_vedettes( $defaut, $nb = 4 ) {
+	$ids = function_exists( 'wc_get_featured_product_ids' ) ? array_slice( wc_get_featured_product_ids(), 0, $nb ) : array();
+	$ids ? na_grille_ids( $ids ) : na_grille( $defaut );
 }
 function na_cat_url( $slug ) {
 	$t = get_term_by( 'slug', $slug, 'product_cat' );

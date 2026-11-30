@@ -335,3 +335,10 @@ section.boutique{padding-top:0}
 .raqs p,.heros__chiffres span{color:#d9bfc2}
 .heros__chiffres span{color:var(--gris)}
 .pied{color:#cfb3b6}
+
+/* page Raqs Sharqi */
+.raqs--page{padding:5.5rem 0}
+.raqs__titre{font-family:var(--serif);font-weight:400;font-size:clamp(2.8rem,5.4vw,4.8rem);line-height:1.02;margin:.6rem 0 1rem}
+.raqs__visuel .vitrine--carre{aspect-ratio:1;max-height:560px;object-fit:cover}
+.erreur{color:var(--bordeaux);background:#fbe9ec;padding:.7rem .9rem;border-left:3px solid var(--bordeaux);font-size:.9rem}
+.btn--plein{justify-content:center;width:100%}

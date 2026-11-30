@@ -29,7 +29,7 @@ function na_import_page() {
 		echo '</ul><p><a class="button button-primary" href="' . esc_url( home_url( '/' ) ) . '">Voir le site</a></p></div>';
 		return;
 	}
-	echo '<p>Crée les 4 catégories, les ' . count( na_donnees()['products'] ) . ' produits avec leurs photos, les pages Accueil / Showroom / Contact, le menu principal, et règle la devise en dirham.</p>';
+	echo '<p>Crée les 4 catégories, les ' . count( na_donnees()['products'] ) . ' produits avec leurs photos, les pages (Accueil, Raqs Sharqi, Showroom, Contact, Suivi), le menu, et règle la boutique pour le Maroc : dirham, livraison 30 DH (offerte dès 299 DH), paiement à la livraison, code BIENVENUE10.</p>';
 	echo '<form method="post">';
 	wp_nonce_field( 'na_import' );
 	echo '<p><button class="button button-primary button-hero" name="na_go" value="1">Importer le contenu N&amp;A</button></p></form></div>';
@@ -63,6 +63,17 @@ function na_importer() {
 	update_option( 'woocommerce_default_country', 'MA' );
 	update_option( 'woocommerce_currency_pos', 'right_space' );
 	update_option( 'woocommerce_price_num_decimals', 0 );
+	update_option( 'woocommerce_allowed_countries', 'specific' );
+	update_option( 'woocommerce_specific_allowed_countries', array( 'MA' ) );
+	update_option( 'woocommerce_ship_to_countries', 'specific' );
+	update_option( 'woocommerce_specific_ship_to_countries', array( 'MA' ) );
+	update_option( 'woocommerce_ship_to_destination', 'billing_only' );
+	update_option( 'woocommerce_calc_shipping', 'yes' );
+	update_option( 'woocommerce_enable_guest_checkout', 'yes' );
+	update_option( 'woocommerce_enable_coupons', 'yes' );
+	update_option( 'woocommerce_manage_stock', 'yes' );
+	update_option( 'woocommerce_coming_soon', 'no' ); // WooCommerce 9.1+ : boutique visible tout de suite
+	update_option( 'woocommerce_store_pages_only', 'no' );
 
 	/* catégories */
 	$cats = array();
@@ -83,7 +94,7 @@ function na_importer() {
 	}
 
 	/* produits */
-	foreach ( $d['products'] as $p ) {
+	foreach ( $d['products'] as $i => $p ) {
 		if ( get_page_by_path( $p['id'], OBJECT, 'product' ) ) { $log[] = 'Déjà présent : ' . $p['nom']; continue; }
 		$imgs = array_values( array_filter( array_map( function ( $s ) use ( $p ) { return na_media( $s, $p['nom'] ); }, $p['images'] ) ) );
 		$regulier = $p['ancienPrix'] ?? $p['prix'];
@@ -114,6 +125,10 @@ function na_importer() {
 			$prod->set_regular_price( (string) $regulier );
 			if ( $promo !== '' ) $prod->set_sale_price( (string) $promo );
 		}
+		$prod->set_manage_stock( true );
+		$prod->set_stock_quantity( null === $p['prix'] ? 2 : 12 );
+		$prod->set_featured( in_array( $p['id'], array( 'peignoir-tulle-blanc', 'robe-lacets-bordeaux', 'nuisette-dentelle-ivoire', 'badla-saidi-bordeaux' ), true ) );
+		$prod->set_menu_order( $i );
 		$id = $prod->save();
 		if ( $p['badge'] && $p['badge'] !== 'Promo' ) update_post_meta( $id, '_na_badge', $p['badge'] );
 
@@ -138,7 +153,7 @@ function na_importer() {
 	}
 
 	/* pages */
-	$pages = array( 'accueil' => 'Accueil', 'showroom' => 'Le showroom', 'contact' => 'Contact' );
+	$pages = array( 'accueil' => 'Accueil', 'raqs-sharqi' => 'Raqs Sharqi', 'showroom' => 'Le showroom', 'contact' => 'Contact', 'suivi' => 'Suivi de commande' );
 	$ids   = array();
 	foreach ( $pages as $slug => $titre ) {
 		$pg = get_page_by_path( $slug );
@@ -153,10 +168,8 @@ function na_importer() {
 		$menu = wp_create_nav_menu( 'Menu N&A' );
 		if ( ! is_wp_error( $menu ) ) {
 			wp_update_nav_menu_item( $menu, 0, array( 'menu-item-title' => 'Boutique', 'menu-item-object' => 'page', 'menu-item-object-id' => wc_get_page_id( 'shop' ), 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish' ) );
-			foreach ( array( 'nuit' => 'Nuit', 'raqs' => 'Raqs Sharqi' ) as $slug => $t ) {
-				if ( ! empty( $cats[ $slug ] ) ) wp_update_nav_menu_item( $menu, 0, array( 'menu-item-title' => $t, 'menu-item-object' => 'product_cat', 'menu-item-object-id' => $cats[ $slug ], 'menu-item-type' => 'taxonomy', 'menu-item-status' => 'publish' ) );
-			}
-			foreach ( array( 'showroom', 'contact' ) as $slug ) {
+			if ( ! empty( $cats['nuit'] ) ) wp_update_nav_menu_item( $menu, 0, array( 'menu-item-title' => 'Nuit', 'menu-item-object' => 'product_cat', 'menu-item-object-id' => $cats['nuit'], 'menu-item-type' => 'taxonomy', 'menu-item-status' => 'publish' ) );
+			foreach ( array( 'raqs-sharqi', 'showroom', 'contact' ) as $slug ) {
 				wp_update_nav_menu_item( $menu, 0, array( 'menu-item-title' => $pages[ $slug ], 'menu-item-object' => 'page', 'menu-item-object-id' => $ids[ $slug ], 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish' ) );
 			}
 			$loc = get_theme_mod( 'nav_menu_locations', array() );
@@ -166,10 +179,57 @@ function na_importer() {
 		}
 	}
 
+	/* panier et commande : version classique (le thème l'habille et y ajoute WhatsApp) */
+	foreach ( array( 'cart' => '[woocommerce_cart]', 'checkout' => '[woocommerce_checkout]' ) as $page => $code ) {
+		$pid = wc_get_page_id( $page );
+		if ( $pid > 0 && false === strpos( (string) get_post_field( 'post_content', $pid ), $code ) ) {
+			wp_update_post( array( 'ID' => $pid, 'post_content' => '<!-- wp:shortcode -->' . $code . '<!-- /wp:shortcode -->' ) );
+			$log[] = 'Page ' . get_the_title( $pid ) . ' : version classique';
+		}
+	}
+
+	/* livraison : Maroc, 30 DH, offerte dès 299 DH */
+	if ( class_exists( 'WC_Shipping_Zones' ) ) {
+		$zone = null;
+		foreach ( WC_Shipping_Zones::get_zones() as $z ) {
+			if ( 'Maroc' === $z['zone_name'] ) $zone = new WC_Shipping_Zone( $z['id'] );
+		}
+		if ( ! $zone ) {
+			$zone = new WC_Shipping_Zone();
+			$zone->set_zone_name( 'Maroc' );
+			$zone->add_location( 'MA', 'country' );
+			$zone->save();
+			$flat = $zone->add_shipping_method( 'flat_rate' );
+			update_option( 'woocommerce_flat_rate_' . $flat . '_settings', array( 'title' => 'Livraison à domicile', 'tax_status' => 'none', 'cost' => '30' ) );
+			$free = $zone->add_shipping_method( 'free_shipping' );
+			update_option( 'woocommerce_free_shipping_' . $free . '_settings', array( 'title' => 'Livraison offerte', 'requires' => 'min_amount', 'min_amount' => '299', 'ignore_discounts' => 'no' ) );
+			WC_Cache_Helper::get_transient_version( 'shipping', true );
+			$log[] = 'Livraison : 30 DH, offerte dès 299 DH';
+		}
+	}
+
+	/* code promo de bienvenue */
+	if ( class_exists( 'WC_Coupon' ) && ! wc_get_coupon_id_by_code( 'bienvenue10' ) ) {
+		$c = new WC_Coupon();
+		$c->set_code( 'bienvenue10' );
+		$c->set_discount_type( 'percent' );
+		$c->set_amount( 10 );
+		$c->set_minimum_amount( 200 );
+		$c->set_description( 'Bienvenue : -10 % dès 200 DH' );
+		$c->save();
+		$log[] = 'Code promo BIENVENUE10 créé';
+	}
+
 	/* paiement à la livraison */
 	$cod = get_option( 'woocommerce_cod_settings', array() );
 	$cod['enabled'] = 'yes';
 	$cod['title']   = 'Paiement à la livraison';
+	$cod['description'] = 'Vous payez en espèces à la réception du colis.';
+	$cod['enable_for_virtual'] = 'yes';
+	foreach ( array( 'bacs', 'cheque', 'paypal' ) as $g ) {
+		$o = get_option( 'woocommerce_' . $g . '_settings', array() );
+		if ( is_array( $o ) && $o ) { $o['enabled'] = 'no'; update_option( 'woocommerce_' . $g . '_settings', $o ); }
+	}
 	update_option( 'woocommerce_cod_settings', $cod );
 
 	flush_rewrite_rules();
